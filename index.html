@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Dimensi Tiga - SMA Taruna Muhammadiyah Gunungpring</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Kontainer Utama Rasio 16:9 */
+        .container-169 {
+            width: 100vw;
+            height: 56.25vw; /* Aspek rasio 16:9 otomatis */
+            max-width: 177.78vh; /* Batas maksimal tinggi 100vh */
+            max-height: 100vh;
+            background-color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* Header Aplikasi */
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #334155;
+            height: 50px;
+        }
+
+        header h1 {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        header h1 span {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        header .author-info {
+            text-align: right;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* Area Kerja Utama (Split Screen) */
+        .main-content {
+            display: flex;
+            flex: 1;
+            height: calc(100% - 50px);
+            overflow: hidden;
+        }
+
+        /* SEPARUH KIRI: Panel Interaktif */
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #1e293b;
+            border-right: 2px solid #334155;
+            color: #e2e8f0;
+        }
+
+        /* Navigasi Tab Menu */
+        .tab-menu {
+            display: flex;
+            background-color: #0f172a;
+            border-bottom: 1px solid #334155;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+            border-bottom: 3px solid #38bdf8;
+        }
+
+        /* Area Konten Dinamis */
+        .content-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #f8fafc;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 10px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: #334155;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 3px solid #fbbf24;
+        }
+
+        /* Desain Sistem Evaluasi/Kuis */
+        .quiz-container {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #334155;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            accent-color: #38bdf8;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .nav-btn:disabled {
+            background-color: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* SEPARUH KANAN: Panel 3D / AR Full */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            background-color: #000000;
+            position: relative;
+        }
+
+        .right-panel iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Kustomisasi Scrollbar Kiri */
+        .content-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content-body::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .content-body::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-169">
+        <header>
+            <h1>MEDIA INTERAKTIF: <span>DIMENSI TIGA (FASE F XII)</span></h1>
+            <div class="author-info">
+                <strong>Penyusun:</strong> Bangkit Joko Widodo, S.Si., M.Pd.<br>
+                <span>SMA Taruna Muhammadiyah Gunungpring</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="left-panel">
+                <div class="tab-menu">
+                    <button class="tab-btn active" onclick="openTab('tujuan')">🎯 Tujuan</button>
+                    <button class="tab-btn" onclick="openTab('materi')">📖 Materi</button>
+                    <button class="tab-btn" onclick="openTab('evaluasi')">📝 Evaluasi</button>
+                </div>
+
+                <div class="content-body">
+                    <div id="tujuan" class="tab-content active">
+                        <h2>Tujuan Pembelajaran</h2>
+                        <p>Melalui media pembelajaran interaktif berbasis 3D dan Virtual Reality ini, diharapkan peserta didik mampu:</p>
+                        <br>
+                        <ol>
+                            <li>Menentukan dan menghitung jarak antar <strong>titik ke titik</strong> dalam ruang dimensi tiga dengan tepat.</li>
+                            <li>Menentukan dan menghitung jarak antara <strong>titik ke garis</strong> pada bangun ruang secara presisi.</li>
+                            <li>Menentukan dan menghitung jarak antara <strong>titik ke bidang</strong> secara akurat.</li>
+                            <li>Meningkatkan kemampuan representasi dan spasial geometri melalui eksplorasi alat peraga tiga dimensi (3D).</li>
+                        </ol>
+                        <div class="highlight">
+                            💡 <strong>Petunjuk Penggunaan:</strong> Anda dapat memutar, memperbesar, atau menggeser model kubus di panel sebelah kanan untuk membantu visualisasi Anda dalam memahami konsep dimensi tiga.
+                        </div>
+                    </div>
+
+                    <div id="materi" class="tab-content">
+                        <h2>Uraian Materi: Jarak Dalam Ruang</h2>
+                        
+                        <h3>1. Jarak Antar Titik</h3>
+                        <p>Jarak antara dua titik adalah panjang ruas garis terpendek yang menghubungkan kedua titik tersebut. Jika ada kubus dengan panjang rusuk <em>a</em>, maka panjang diagonal bidangnya adalah <em>a√2</em> dan panjang diagonal ruangnya adalah <em>a√3</em>.</p>
+                        <br>
+
+                        <h3>2. Jarak Titik ke Garis</h3>
+                        <p>Jarak titik ke garis adalah panjang ruas garis yang ditarik dari titik tersebut dan tegak lurus secara ortogonal terhadap garis sasaran.</p>
+                        <br>
+
+                        <h3>3. Jarak Titik ke Bidang</h3>
+                        <p>Jarak titik ke bidang adalah panjang ruas garis yang tegak lurus dari titik tersebut ke proyeksi tegak lurusnya pada permukaan bidang.</p>
+                        <br>
+                        <div class="highlight">
+                            🔍 <strong>Coba Sekarang:</strong> Perhatikan kubus di sebelah kanan, cari letak titik A ke G, itulah yang dinamakan diagonal ruang!
+                        </div>
+                    </div>
+
+                    <div id="evaluasi" class="tab-content">
+                        <h2>Evaluasi Mandiri</h2>
+                        <div class="quiz-container">
+                            <div id="quiz-block">
+                                </div>
+                            <div class="quiz-navigation">
+                                <button class="nav-btn" id="prev-btn" onclick="changeQuestion(-1)" disabled>◀ Sebelumnya</button>
+                                <button class="nav-btn" id="next-btn" onclick="changeQuestion(1)">Selanjutnya ▶</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <iframe src='https://viewer.assemblrworld.com/Embed/-dvxVS7zccFbXUmkLFyV' allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowFullScreen></iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Fungsi Tab Menu
+        function openTab(tabId) {
+            let contents = document.querySelectorAll('.tab-content');
+            let tabs = document.querySelectorAll('.tab-btn');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Database 10 Soal Pilihan Ganda
+        const questions = [
+            { q: "Diberikan kubus ABCD.EFGH dengan panjang rusuk 6 cm. Jarak titik A ke titik G adalah...", options: ["6 cm", "6√2 cm", "6√3 cm", "12 cm", "12√2 cm"], ans: 2 },
+            { q: "Pada kubus ABCD.EFGH dengan rusuk 8 cm, jarak titik H ke garis AC adalah...", options: ["8√3 cm", "4√6 cm", "4√3 cm", "4√2 cm", "4 cm"], ans: 1 },
+            { q: "Diketahui kubus ABCD.EFGH dengan rusuk 10 cm. Jarak titik C ke bidang BDG adalah...", options: ["10/3 √3 cm", "10/3 √2 cm", "5√3 cm", "5√2 cm", "5/3 √3 cm"], ans: 0 },
+            { q: "Pada kubus ABCD.EFGH dengan rusuk 12 cm, titik P adalah titik tengah EG. Jarak titik A ke titik P adalah...", options: ["6√2 cm", "6√3 cm", "6√6 cm", "12√2 cm", "12√3 cm"], ans: 2 },
+            { q: "Diketahui kubus ABCD.EFGH dengan rusuk 4 cm. Jarak antara titik F ke bidang ACH adalah...", options: ["4/3 √3 cm", "8/3 √3 cm", "4√3 cm", "2√2 cm", "2√3 cm"], ans: 1 },
+            { q: "Pada kubus ABCD.EFGH dengan rusuk 6 cm. Jarak titik E ke garis AG adalah...", options: ["2√6 cm", "3√6 cm", "2√3 cm", "3√2 cm", "4 cm"], ans: 0 },
+            { q: "Diketahui limas beraturan T.ABCD dengan panjang rusuk alas 4 cm dan rusuk tegak 4√2 cm. Jarak titik T ke bidang alas ABCD adalah...", options: ["2 cm", "2√2 cm", "4 cm", "4√2 cm", "4√3 cm"], ans: 2 },
+            { q: "Pada kubus ABCD.EFGH dengan rusuk 9 cm, jarak titik C ke garis AT (di mana T adalah titik tengah BF) adalah...", options: ["3√5 cm", "18/5 √5 cm", "4√5 cm", "5 cm", "6 cm"], ans: 1 },
+            { q: "Diketahui kubus ABCD.EFGH dengan rusuk 6 cm. Jika X adalah sudut antara garis BG dan bidang ABCD, maka nilai sin X adalah...", options: ["1/2", "1/2 √2", "1/2 √3", "√2", "√3"], ans: 1 },
+            { q: "Pada kubus ABCD.EFGH dengan rusuk 12 cm. Jarak garis FH ke bidang BDG adalah...", options: ["4 cm", "4√3 cm", "6 cm", "6√3 cm", "8 cm"], ans: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function renderQuestion() {
+            const quizBlock = document.getElementById('quiz-block');
+            const item = questions[currentQuestion];
+            
+            let html = `<div class="question-text">Soal ${currentQuestion + 1} dari 10:<br><br>${item.q}</div>`;
+            html += `<div class="options-container">`;
+            
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            item.options.forEach((opt, idx) => {
+                const checked = userAnswers[currentQuestion] === idx ? 'checked' : '';
+                html += `
+                    <label class="option-label">
+                        <input type="radio" name="q-opt" value="${idx}" ${checked} onchange="saveAnswer(${idx})">
+                        <strong>${labels[idx]}.</strong> &nbsp;${opt}
+                    </label>
+                `;
+            });
+            html += `</div>`;
+            
+            quizBlock.innerHTML = html;
+            
+            // Atur Visibilitas Tombol Navigasi Kuis
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('next-btn').innerText = "Selesai & Cek Skor";
+            } else {
+                document.getElementById('next-btn').innerText = "Selanjutnya ▶";
+            }
+        }
+
+        function saveAnswer(index) {
+            userAnswers[currentQuestion] = index;
+        }
+
+        function changeQuestion(dir) {
+            if (dir === 1 && currentQuestion === questions.length - 1) {
+                calculateScore();
+                return;
+            }
+            currentQuestion += dir;
+            renderQuestion();
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((item, idx) => {
+                if (userAnswers[idx] === item.ans) {
+                    score++;
+                }
+            });
+            
+            const quizBlock = document.getElementById('quiz-block');
+            quizBlock.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <h3 style="color: #fbbf24; font-size: 20px;">Evaluasi Selesai!</h3>
+                    <br>
+                    <p style="font-size: 16px;">Skor Anda: <strong style="color: #38bdf8; font-size: 24px;">${score * 10} / 100</strong></p>
+                    <p style="margin-top: 10px; color: #94a3b8;">Benar: ${score} | Salah: ${10 - score}</p>
+                    <br>
+                    <button class="nav-btn" onclick="resetQuiz()" style="margin-top: 10px;">Ulangi Evaluasi</button>
+                </div>
+            `;
+            document.getElementById('prev-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            document.getElementById('prev-btn').style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block';
+            renderQuestion();
+        }
+
+        // Jalankan Kuis Pertama Kali
+        renderQuestion();
+    </script>
+</body>
+</html>
